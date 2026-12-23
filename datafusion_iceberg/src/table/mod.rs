@@ -483,7 +483,7 @@ fn fake_object_store_url(table_location_url: &str) -> ObjectStoreUrl {
     // Use quasi url-encoding to escape the characters not allowed in host names, (i.e. for `/` use
     // `-2F` instead of `%2F`)
     ObjectStoreUrl::parse(format!(
-        "iceberg-rust://{}",
+        "rs-iceberg://{}",
         table_location_url
             .replace('-', "-2D")
             .replace('/', "-2F")
@@ -3564,15 +3564,15 @@ mod tests {
     fn test_fake_object_store_url() {
         assert_eq!(
             fake_object_store_url("s3://a"),
-            ObjectStoreUrl::parse("iceberg-rust://s3-3A-2F-2Fa").unwrap(),
+            ObjectStoreUrl::parse("rs-iceberg://s3-3A-2F-2Fa").unwrap(),
         );
         assert_eq!(
             fake_object_store_url("s3://a/b"),
-            ObjectStoreUrl::parse("iceberg-rust://s3-3A-2F-2Fa-2Fb").unwrap(),
+            ObjectStoreUrl::parse("rs-iceberg://s3-3A-2F-2Fa-2Fb").unwrap(),
         );
         assert_eq!(
             fake_object_store_url("/warehouse/tpch/lineitem"),
-            ObjectStoreUrl::parse("iceberg-rust://-2Fwarehouse-2Ftpch-2Flineitem").unwrap()
+            ObjectStoreUrl::parse("rs-iceberg://-2Fwarehouse-2Ftpch-2Flineitem").unwrap()
         );
         assert_ne!(
             fake_object_store_url("s3://a/-/--"),

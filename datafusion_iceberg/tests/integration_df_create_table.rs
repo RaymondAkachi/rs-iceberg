@@ -1,5 +1,5 @@
 //! Ports the CREATE TABLE surface of upstream `TestCreateTable` to the
-//! DataFusion + iceberg-rust engine under test.
+//! DataFusion + rs-iceberg engine under test.
 //!
 //! Upstream uses `validationCatalog.loadTable(...)` to verify the resulting
 //! table's schema, sort order, partition spec, etc. The DataFusion analogue

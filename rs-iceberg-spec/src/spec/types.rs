@@ -999,7 +999,7 @@ mod tests {
     // -----------------------------------------------------------------------
     // Placeholders for a future `type_util` module.
     //
-    // iceberg-rust-spec exposes only `Schema::project(&[i32])`, which filters
+    // rs-iceberg-spec exposes only `Schema::project(&[i32])`, which filters
     // top-level fields without recursing into structs/maps/lists and without
     // rejecting explicit list/map ids. The remaining helpers (assign_ids,
     // reassign_ids, select, select_not, select_in_id_order, get_projected_ids,

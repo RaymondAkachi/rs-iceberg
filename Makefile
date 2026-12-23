@@ -1,10 +1,10 @@
-test: test-iceberg-rust-spec test-iceberg-rust test-datafusion_iceberg
+test: test-rs-iceberg-spec test-rs-iceberg test-datafusion_iceberg
 
-test-iceberg-rust-spec:
-	cargo test -p iceberg-rust-spec --lib
+test-rs-iceberg-spec:
+	cargo test -p rs-iceberg-spec --lib
 
-test-iceberg-rust:
-	cargo test -p iceberg-rust --lib
+test-rs-iceberg:
+	cargo test -p rs-iceberg --lib
 
 test-datafusion_iceberg:
 	cargo test -p datafusion_iceberg --tests -j 2

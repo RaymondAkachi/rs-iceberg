@@ -7,7 +7,7 @@ description = "Datafusion integration for Iceberg table format"
 
 license = "Apache-2.0"
 
-repository = "https://github.com/JanKaul/iceberg-rust"
+repository = "https://github.com/JanKaul/rs-iceberg"
 
 [dependencies]
 async-trait = { workspace = true }
@@ -17,7 +17,7 @@ datafusion = { workspace = true }
 datafusion-expr = { workspace = true }
 derive_builder = { workspace = true }
 futures = { workspace = true }
-iceberg-rust = { path = "../iceberg-rust", version = "0.10.0" }
+rs-iceberg = { path = "../rs-iceberg", version = "0.10.0" }
 itertools = { workspace = true }
 lru = { workspace = true }
 object_store = { workspace = true }
@@ -32,8 +32,8 @@ url = { workspace = true }
 uuid = { workspace = true }
 
 [features]
-# See the feature of the same name in iceberg-rust-spec
-distinct-counts = ["iceberg-rust/distinct-counts"]
+# See the feature of the same name in rs-iceberg-spec
+distinct-counts = ["rs-iceberg/distinct-counts"]
 
 [dev-dependencies]
 # The version should match the Arrow version used by duckdb
@@ -41,7 +41,7 @@ arrow-ipc = "58"
 bytes = { workspace = true }
 duckdb = { version = "1.10503", features = ["bundled"] }
 iceberg-rest-catalog = { path = "../catalogs/iceberg-rest-catalog" }
-iceberg-rust = { path = "../iceberg-rust", version = "0.10.0", features = ["test-utils"] }
+rs-iceberg = { path = "../rs-iceberg", version = "0.10.0", features = ["test-utils"] }
 iceberg-sql-catalog = { path = "../catalogs/iceberg-sql-catalog" }
 parquet = { workspace = true }
 pyo3 = { version = "0.28", features = ["auto-initialize"] }

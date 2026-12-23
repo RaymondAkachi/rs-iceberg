@@ -1,9 +1,9 @@
 //! Placeholder tests for upstream Spark scenarios that exercise features
-//! the DataFusion + iceberg-rust engine under test does not yet model.
+//! the DataFusion + rs-iceberg engine under test does not yet model.
 //!
 //! These are all `#[ignore]` and serve as a parking lot — each test names
 //! the missing capability in its `#[ignore = "..."]` message so it acts as
-//! an executable TODO. When the underlying feature lands in iceberg-rust /
+//! an executable TODO. When the underlying feature lands in rs-iceberg /
 //! datafusion_iceberg, drop the `#[ignore]` attribute and the test body
 //! should already describe the expected behaviour.
 
@@ -15,11 +15,11 @@ use df_common::{boot_df_stack, execute_scalar_i64, execute_sql};
 // -- ALTER TABLE -------------------------------------------------------------
 // Upstream `TestAlterTable`, `TestAlterTablePartitionFields`. DataFusion's
 // SQL parser does not lower these to a logical plan that the iceberg
-// transform can act on. iceberg-rust supports schema/partition evolution at
+// transform can act on. rs-iceberg supports schema/partition evolution at
 // the Transaction level, but there is no SQL bridge yet.
 
 #[tokio::test]
-#[ignore = "DataFusion ALTER TABLE not wired to iceberg-rust Transaction"]
+#[ignore = "DataFusion ALTER TABLE not wired to rs-iceberg Transaction"]
 async fn integration_df_alter_table_add_column() {
     let ctx = boot_df_stack().await;
     execute_sql(&ctx, "CREATE SCHEMA warehouse.alter1").await;
@@ -38,7 +38,7 @@ async fn integration_df_alter_table_add_column() {
 }
 
 #[tokio::test]
-#[ignore = "DataFusion ALTER TABLE not wired to iceberg-rust Transaction"]
+#[ignore = "DataFusion ALTER TABLE not wired to rs-iceberg Transaction"]
 async fn integration_df_alter_table_drop_column() {
     let ctx = boot_df_stack().await;
     execute_sql(&ctx, "CREATE SCHEMA warehouse.alter2").await;
@@ -72,11 +72,11 @@ async fn integration_df_alter_table_add_partition_field() {
 }
 
 // -- Row-level DML ----------------------------------------------------------
-// Upstream `TestDelete`, `TestUpdate`, `TestMerge`. iceberg-rust does not yet
+// Upstream `TestDelete`, `TestUpdate`, `TestMerge`. rs-iceberg does not yet
 // implement copy-on-write or merge-on-read row-level deletes.
 
 #[tokio::test]
-#[ignore = "DELETE FROM not implemented for iceberg-rust tables"]
+#[ignore = "DELETE FROM not implemented for rs-iceberg tables"]
 async fn integration_df_delete_from_table() {
     let ctx = boot_df_stack().await;
     execute_sql(&ctx, "CREATE SCHEMA warehouse.row_del").await;
@@ -94,7 +94,7 @@ async fn integration_df_delete_from_table() {
 }
 
 #[tokio::test]
-#[ignore = "UPDATE not implemented for iceberg-rust tables"]
+#[ignore = "UPDATE not implemented for rs-iceberg tables"]
 async fn integration_df_update_table() {
     let ctx = boot_df_stack().await;
     execute_sql(&ctx, "CREATE SCHEMA warehouse.row_upd").await;
@@ -118,7 +118,7 @@ async fn integration_df_update_table() {
 }
 
 #[tokio::test]
-#[ignore = "MERGE INTO not implemented for iceberg-rust tables"]
+#[ignore = "MERGE INTO not implemented for rs-iceberg tables"]
 async fn integration_df_merge_into_table() {
     let ctx = boot_df_stack().await;
     execute_sql(&ctx, "CREATE SCHEMA warehouse.row_merge").await;
@@ -175,7 +175,7 @@ async fn integration_df_time_travel_by_snapshot_id() {
 }
 
 // -- Branch / tag DDL -------------------------------------------------------
-// Upstream `TestBranchDDL`, `TestTagDDL`. iceberg-rust does support branches
+// Upstream `TestBranchDDL`, `TestTagDDL`. rs-iceberg does support branches
 // at the metadata level but DataFusion's parser does not surface
 // `ALTER TABLE ... CREATE BRANCH` / `CREATE TAG`.
 
@@ -211,7 +211,7 @@ async fn integration_df_create_tag() {
 
 // -- Stored procedures (CALL) ----------------------------------------------
 // Upstream `TestRollbackToSnapshotProcedure`, `TestExpireSnapshotsProcedure`
-// etc. DataFusion does not expose a procedure-call syntax, and iceberg-rust
+// etc. DataFusion does not expose a procedure-call syntax, and rs-iceberg
 // does not yet have procedure analogues.
 
 #[tokio::test]
@@ -233,7 +233,7 @@ async fn integration_df_call_rollback_to_snapshot_procedure() {
 }
 
 // -- Iceberg transform functions in SELECT ----------------------------------
-// Upstream `TestSparkFunctions` / `TestIcebergFunctions`. iceberg-rust uses
+// Upstream `TestSparkFunctions` / `TestIcebergFunctions`. rs-iceberg uses
 // year/month/day/hour/bucket/truncate UDFs internally for pruning but does
 // not register them as user-callable SQL functions in the DataFusion
 // `SessionContext`. Wiring them up would let SELECT/PARTITIONED BY share a
@@ -315,7 +315,7 @@ async fn integration_df_truncate_function() {
 }
 
 // -- Metadata tables --------------------------------------------------------
-// Upstream `TestMetadataTables`. iceberg-rust does not expose `<tbl>.history`
+// Upstream `TestMetadataTables`. rs-iceberg does not expose `<tbl>.history`
 // / `<tbl>.snapshots` / `<tbl>.files` / etc. as queryable virtual tables in
 // DataFusion's catalog.
 

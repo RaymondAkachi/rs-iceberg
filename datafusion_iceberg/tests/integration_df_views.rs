@@ -1,5 +1,5 @@
 //! Ports upstream `TestViews` / view-DDL coverage to the
-//! DataFusion + iceberg-rust engine under test.
+//! DataFusion + rs-iceberg engine under test.
 //!
 //! datafusion_iceberg's planner handles two view-style statements:
 //! - `CREATE VIEW <name> AS <select>` → persistent Iceberg view

@@ -2487,7 +2487,7 @@ dependencies = [
  "datafusion-functions",
  "datafusion-functions-aggregate",
  "datafusion-sql",
- "iceberg-rust",
+ "rs-iceberg",
 ]
 
 [[package]]
@@ -2705,7 +2705,7 @@ dependencies = [
  "duckdb",
  "futures",
  "iceberg-rest-catalog",
- "iceberg-rust",
+ "rs-iceberg",
  "iceberg-sql-catalog",
  "itertools 0.14.0",
  "lru",
@@ -3701,7 +3701,7 @@ dependencies = [
  "datafusion",
  "datafusion_iceberg",
  "futures",
- "iceberg-rust",
+ "rs-iceberg",
  "object_store",
  "serde_json",
  "testcontainers",
@@ -3722,7 +3722,7 @@ dependencies = [
  "datafusion",
  "datafusion_iceberg",
  "futures",
- "iceberg-rust",
+ "rs-iceberg",
  "object_store",
  "serde_json",
  "testcontainers",
@@ -3744,7 +3744,7 @@ dependencies = [
  "datafusion_iceberg",
  "derive_builder",
  "futures",
- "iceberg-rust",
+ "rs-iceberg",
  "object_store",
  "reqwest 0.12.28",
  "rstest 0.26.1",
@@ -3764,7 +3764,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "iceberg-rust"
+name = "rs-iceberg"
 version = "0.10.0"
 dependencies = [
  "apache-avro",
@@ -3777,7 +3777,7 @@ dependencies = [
  "flate2",
  "futures",
  "getrandom 0.4.3",
- "iceberg-rust-spec",
+ "rs-iceberg-spec",
  "iceberg-sql-catalog",
  "itertools 0.14.0",
  "lru",
@@ -3801,7 +3801,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "iceberg-rust-spec"
+name = "rs-iceberg-spec"
 version = "0.10.0"
 dependencies = [
  "apache-avro",
@@ -3838,7 +3838,7 @@ dependencies = [
  "datafusion",
  "datafusion_iceberg",
  "futures",
- "iceberg-rust",
+ "rs-iceberg",
  "object_store",
  "serde_json",
  "testcontainers",
@@ -3857,7 +3857,7 @@ dependencies = [
  "datafusion",
  "datafusion_iceberg",
  "futures",
- "iceberg-rust",
+ "rs-iceberg",
  "object_store",
  "serde_json",
  "sqlx",

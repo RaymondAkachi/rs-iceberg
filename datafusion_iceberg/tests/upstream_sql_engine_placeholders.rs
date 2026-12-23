@@ -5,7 +5,7 @@
 //! view + alter + statistics tests that exercise the Spark integration.
 //! The duckdb-iceberg suite mirrors the same surface via sqllogictest
 //! files in `test/sql/local/`. Both bodies of tests are SQL-engine-
-//! oriented and have no direct Rust analog in iceberg-rust today.
+//! oriented and have no direct Rust analog in rs-iceberg today.
 //!
 //! Each `#[rstest]` here carries one `#[case]` per upstream @Test
 //! method or per .test file, so cargo test reports the same scenario
@@ -18,7 +18,7 @@ use rstest::rstest;
 // =============================================================================
 
 // Spark scan-related Java tests with > 0 methods. Most other rows in this
-// section duplicate iceberg-rust-crate.md and are already pinned there.
+// section duplicate rs-iceberg-crate.md and are already pinned there.
 
 // TestSparkV2Filters (25) + TestSparkFilters (6) = 31 --
 #[rstest]

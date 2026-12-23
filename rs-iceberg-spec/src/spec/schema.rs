@@ -382,7 +382,7 @@ mod tests {
     // -----------------------------------------------------------------------
     // Placeholders for a future `schema_update` module.
     //
-    // iceberg-rust-spec has no `SchemaUpdate` builder; schema evolution lives
+    // rs-iceberg-spec has no `SchemaUpdate` builder; schema evolution lives
     // only as `TableUpdate::AddSchema` / `TableUpdate::SetCurrentSchema` at
     // catalog-commit time. The fluent ops below (add/delete/rename/update/move
     // columns, identifier-field management, case-sensitivity, nested-type
@@ -1600,7 +1600,7 @@ mod tests {
     // Eventual surface:
     //   avro::schema_convert::to_avro(&Schema)   -> avro::Schema
     //   avro::schema_convert::from_avro(&avro::Schema) -> Schema
-    // Rust uses apache_avro directly in `iceberg-rust/src/table/manifest.rs`
+    // Rust uses apache_avro directly in `rs-iceberg/src/table/manifest.rs`
     // but has no Iceberg-side schema-bridge facade.
     // -----------------------------------------------------------------------
 
@@ -1707,7 +1707,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "no avro schema id-detection helpers in iceberg-rust-spec: needs remove_ids(&Schema) -> avro::Schema and has_ids(&avro::Schema) -> bool that walks every nested level"]
+    #[ignore = "no avro schema id-detection helpers in rs-iceberg-spec: needs remove_ids(&Schema) -> avro::Schema and has_ids(&avro::Schema) -> bool that walks every nested level"]
     fn test_avro_field_id_detection_walks_to_every_nesting_level() {
         // Behaviour to pin once the helpers exist:
         //   1. Build an Iceberg schema with a top-level Long, a Map<String,

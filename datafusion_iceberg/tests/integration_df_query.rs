@@ -1,5 +1,5 @@
 //! Ports the read-path / SELECT surface of upstream `TestSelect` family to
-//! the DataFusion + iceberg-rust engine under test.
+//! the DataFusion + rs-iceberg engine under test.
 //!
 //! Coverage: filter pushdown observable via row count, projection,
 //! aggregation, ordering, GROUP BY, BETWEEN, IS NULL, simple join.

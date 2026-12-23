@@ -1,5 +1,5 @@
 [package]
-name = "iceberg-rust-spec"
+name = "rs-iceberg-spec"
 version = "0.10.0"
 edition = "2021"
 

@@ -696,7 +696,7 @@ impl Catalog for SqlCatalog {
         apply_table_updates(&mut metadata, commit.updates)?;
 
         // Maintain the metadata log and honor `write.metadata.previous-versions-max`
-        // / `write.metadata.delete-after-commit.enabled`. iceberg-rust did not
+        // / `write.metadata.delete-after-commit.enabled`. rs-iceberg did not
         // previously record superseded metadata files, so every commit left an
         // orphan `metadata.json` behind; this bounds that growth.
         let delete_after_commit = metadata

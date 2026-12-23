@@ -454,7 +454,7 @@ mod tests {
     #[test]
     fn writer_round_trips_uncompressed_blobs() {
         let mut writer = PuffinWriter::new();
-        writer.set_property("created-by", "iceberg-rust test");
+        writer.set_property("created-by", "rs-iceberg test");
         writer
             .write_blob(Blob {
                 blob_type: STANDARD_BLOB_TYPE_THETA_V1.to_string(),
@@ -486,7 +486,7 @@ mod tests {
         assert_eq!(meta.blobs.len(), 2);
         assert_eq!(
             meta.properties.get("created-by").map(String::as_str),
-            Some("iceberg-rust test")
+            Some("rs-iceberg test")
         );
 
         assert_eq!(meta.blobs[0].blob_type, STANDARD_BLOB_TYPE_THETA_V1);
@@ -568,7 +568,7 @@ mod tests {
             }],
             properties: HashMap::from_iter([(
                 "created-by".to_string(),
-                "iceberg-rust test".to_string(),
+                "rs-iceberg test".to_string(),
             )]),
         };
         let json = serde_json::to_string(&original).unwrap();

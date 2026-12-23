@@ -1,5 +1,5 @@
 //! Ports the namespace-SQL surface of upstream `TestNamespaceSQL` to the
-//! DataFusion + iceberg-rust engine under test (`datafusion_iceberg` +
+//! DataFusion + rs-iceberg engine under test (`datafusion_iceberg` +
 //! `iceberg-sql-catalog` over an in-memory object store).
 //!
 //! The upstream tests use `validationNamespaceCatalog.namespaceExists` and

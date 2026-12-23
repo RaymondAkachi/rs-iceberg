@@ -1,4 +1,4 @@
-# Iceberg-rust
+# rs-iceberg
 
 Low level implementation of the Apache iceberg specification.
 

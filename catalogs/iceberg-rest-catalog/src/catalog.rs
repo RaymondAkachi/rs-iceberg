@@ -1316,7 +1316,7 @@ pub mod tests {
     #[case(2)]
     #[case(3)]
     #[case(4)]
-    #[ignore = "LoadViewResponse parser (existing cycle covered this in iceberg-rust-spec for the inner metadata; REST-side request still gap)"]
+    #[ignore = "LoadViewResponse parser (existing cycle covered this in rs-iceberg-spec for the inner metadata; REST-side request still gap)"]
     fn test_load_view_response_parser_scenarios(#[case] _scenario: usize) {
         unimplemented!("TestLoadViewResponseParser");
     }

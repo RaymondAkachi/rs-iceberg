@@ -573,7 +573,7 @@ mod tests {
 
     // -- TestInMemoryCatalog (1 scenario) --
     #[test]
-    #[ignore = "no in-memory reference Catalog impl bundled in iceberg-rust"]
+    #[ignore = "no in-memory reference Catalog impl bundled in rs-iceberg"]
     fn test_in_memory_catalog_basic_lifecycle_smoke() {
         // Upstream's InMemoryCatalog is the reference implementation; Rust delegates to
         // SqlCatalog / FileCatalog / RestCatalog. No in-process toy catalog ships today.

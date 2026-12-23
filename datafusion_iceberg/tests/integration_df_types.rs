@@ -1,6 +1,6 @@
 //! Ports the type-specific filter / aggregation scenarios from upstream
 //! `TestSparkV2Filters`, `TestSparkFilters`, and the type-coverage portion of
-//! upstream's parameterised DDL tests, to DataFusion + iceberg-rust.
+//! upstream's parameterised DDL tests, to DataFusion + rs-iceberg.
 
 #[path = "df_common/mod.rs"]
 mod df_common;

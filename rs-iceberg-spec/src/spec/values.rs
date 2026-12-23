@@ -2303,7 +2303,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "no nanos_to_micros helper in iceberg-rust-spec datetime module"]
+    #[ignore = "no nanos_to_micros helper in rs-iceberg-spec datetime module"]
     fn test_datetime_nanos_to_micros_floors_toward_negative_infinity() {
         // nanos_to_micros(1234567890) = 1234567; nanos_to_micros(-1234567890) = -1234568.
         unimplemented!("datetime::nanos_to_micros");
@@ -2349,7 +2349,7 @@ mod tests {
     // -----------------------------------------------------------------------
 
     #[test]
-    #[ignore = "uuid crate v7 feature not enabled in iceberg-rust-spec/Cargo.toml; no generate_uuid_v7 helper"]
+    #[ignore = "uuid crate v7 feature not enabled in rs-iceberg-spec/Cargo.toml; no generate_uuid_v7 helper"]
     fn test_generate_uuid_v7_has_version_7_and_rfc4122_variant() {
         // generate_uuid_v7() returns a UUID whose `.get_version_num()` == 7 and
         // `.get_variant() == Variant::RFC4122` (== 2 in numeric form).

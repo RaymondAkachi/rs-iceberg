@@ -1,6 +1,6 @@
-# iceberg-rust: Design Principles & Patterns
+# rs-iceberg: Design Principles & Patterns
 
-Actionable guidelines for the iceberg-rust project, optimized for AI coding assistants.
+Actionable guidelines for the rs-iceberg project, optimized for AI coding assistants.
 
 ## Table of Contents
 
@@ -23,9 +23,9 @@ Actionable guidelines for the iceberg-rust project, optimized for AI coding assi
 ```
 datafusion_iceberg (query engine integration)
         ↓
-  iceberg-rust (table operations, catalogs)
+  rs-iceberg (table operations, catalogs)
         ↓
-iceberg-rust-spec (pure specification types)
+rs-iceberg-spec (pure specification types)
 ```
 
 **Core Philosophy:** Deep modules with simple interfaces (John Ousterhout's "A Philosophy of Software Design")
@@ -154,7 +154,7 @@ Otherwise
 
 **Dependency Graph:**
 ```
-datafusion_iceberg → iceberg-rust → iceberg-rust-spec
+datafusion_iceberg → rs-iceberg → rs-iceberg-spec
      (DataFusion)    (async, I/O)    (pure data, serde)
 ```
 
@@ -166,7 +166,7 @@ datafusion_iceberg → iceberg-rust → iceberg-rust-spec
 
 - Is this type part of public API? → Re-export
 - Is this complexity internal? → `pub(crate)` or private mod
-- Can spec types be separate? → Move to iceberg-rust-spec
+- Can spec types be separate? → Move to rs-iceberg-spec
 - Does this add dependencies? → Check layer appropriateness
 
 ## Complexity Management

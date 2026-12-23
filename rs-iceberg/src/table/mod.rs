@@ -507,7 +507,7 @@ mod tests {
 
     // -----------------------------------------------------------------------
     // Placeholders for upstream scan + planning + metadata-table tests.
-    // Scan planning lives partly in iceberg-rust and partly in datafusion_iceberg;
+    // Scan planning lives partly in rs-iceberg and partly in datafusion_iceberg;
     // these placeholders pin the spec-of-truth scanning contract.
     // -----------------------------------------------------------------------
 

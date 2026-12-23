@@ -1,11 +1,11 @@
 //! Ports the predicate / filter-pushdown surface of upstream
 //! `TestSparkV2Filters` and `TestSparkFilters` to the DataFusion +
-//! iceberg-rust engine under test.
+//! rs-iceberg engine under test.
 //!
 //! Upstream verifies that each SQL predicate translates correctly to an
 //! Iceberg expression and that the resulting row set matches Spark
 //! semantics. Here we run each predicate through DataFusion against an
-//! iceberg-rust table and verify the count.
+//! rs-iceberg table and verify the count.
 
 #[path = "df_common/mod.rs"]
 mod df_common;

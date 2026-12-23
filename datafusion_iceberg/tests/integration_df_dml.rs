@@ -1,13 +1,13 @@
 //! Ports the INSERT / read-after-write surface of upstream
 //! `TestInsertIntoTable` and `TestInsertOverwrite` to the DataFusion +
-//! iceberg-rust engine under test.
+//! rs-iceberg engine under test.
 //!
 //! Notes on divergences:
-//! - DataFusion + iceberg-rust supports `INSERT INTO ... VALUES`,
+//! - DataFusion + rs-iceberg supports `INSERT INTO ... VALUES`,
 //!   `INSERT INTO ... SELECT`, but does not currently support
 //!   `INSERT OVERWRITE` or partition-targeted overwrites. Those upstream
 //!   scenarios are documented in `integration_df_dml_unsupported.rs`.
-//! - DELETE / UPDATE / MERGE are not supported by iceberg-rust yet — they
+//! - DELETE / UPDATE / MERGE are not supported by rs-iceberg yet — they
 //!   live in `integration_df_unsupported_row_dml.rs`.
 
 #[path = "df_common/mod.rs"]

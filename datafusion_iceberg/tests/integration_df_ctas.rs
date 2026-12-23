@@ -1,5 +1,5 @@
 //! Ports the CTAS (`CREATE TABLE ... AS SELECT`) surface of upstream
-//! `TestCreateTableAsSelect` to the DataFusion + iceberg-rust engine.
+//! `TestCreateTableAsSelect` to the DataFusion + rs-iceberg engine.
 //!
 //! Upstream CTAS goes through `Spark.createTable(..., asSelect)` and yields
 //! a materialised Iceberg table whose contents are the SELECT's result set.

@@ -409,7 +409,7 @@ impl DateTransform {
                     DataType::Timestamp(TimeUnit::Microsecond, None),
                 ]),
                 // Iceberg `timestamptz` is always UTC microseconds, mapped to
-                // Timestamp(Microsecond, Some("UTC")) in iceberg-rust-spec/src/arrow/schema.rs.
+                // Timestamp(Microsecond, Some("UTC")) in rs-iceberg-spec/src/arrow/schema.rs.
                 // Arrow allows arbitrary tz strings [1] but we only accept "UTC".
                 // [1] https://github.com/apache/arrow/blob/apache-arrow-23.0.1/format/Schema.fbs#L385
                 TypeSignature::Exact(vec![
@@ -865,7 +865,7 @@ mod tests {
     #[test]
     fn signature_rejects_non_utc_timezone() {
         // Iceberg only maps timestamptz to Timestamp(Microsecond, Some("UTC"))
-        // per iceberg-rust-spec/src/arrow/schema.rs. The DateTransform signature
+        // per rs-iceberg-spec/src/arrow/schema.rs. The DateTransform signature
         // enforces this — non-UTC tz strings are not accepted.
         let udf = ScalarUDF::new_from_impl(DateTransform::new());
         let sig = &udf.signature().type_signature;

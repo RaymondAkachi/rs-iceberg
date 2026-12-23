@@ -7,7 +7,7 @@ description = "S3Tables catalog for the unofficial Iceberg table format implemen
 
 license = "Apache-2.0"
 
-repository = "https://github.com/JanKaul/iceberg-rust"
+repository = "https://github.com/JanKaul/rs-iceberg"
 
 [dependencies]
 async-trait.workspace = true
@@ -23,7 +23,7 @@ aws-sdk-s3tables = { version = "1.56.0", default-features = false, features = [
     "behavior-version-latest",
 ] }
 futures.workspace = true
-iceberg-rust = { path = "../../iceberg-rust", version = "0.10.0" }
+rs-iceberg = { path = "../../rs-iceberg", version = "0.10.0" }
 object_store.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

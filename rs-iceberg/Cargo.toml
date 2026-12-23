@@ -1,5 +1,5 @@
 [package]
-name = "iceberg-rust"
+name = "rs-iceberg"
 version = "0.10.0"
 edition = "2021"
 
@@ -7,7 +7,7 @@ description = "Unofficial rust implementation of the Iceberg table format"
 
 license = "Apache-2.0"
 
-repository = "https://github.com/JanKaul/iceberg-rust"
+repository = "https://github.com/JanKaul/rs-iceberg"
 
 [dependencies]
 apache-avro = { workspace = true }
@@ -19,7 +19,7 @@ derive_builder = { workspace = true }
 flate2 = { version = "1.1", features = ["zlib-rs"], default-features = false }
 futures = { workspace = true }
 getrandom = { workspace = true }
-iceberg-rust-spec = { path = "../iceberg-rust-spec", version = "0.10.0" }
+rs-iceberg-spec = { path = "../rs-iceberg-spec", version = "0.10.0" }
 itertools = { workspace = true }
 lru = { workspace = true }
 murmur3 = { workspace = true }
@@ -47,6 +47,6 @@ iceberg-sql-catalog = { path = "../catalogs/iceberg-sql-catalog" }
 tokio = { version = "1.50", features = ["macros", "rt-multi-thread", "sync"] }
 
 [features]
-# See the feature of the same name in iceberg-rust-spec
-distinct-counts = ["iceberg-rust-spec/distinct-counts"]
+# See the feature of the same name in rs-iceberg-spec
+distinct-counts = ["rs-iceberg-spec/distinct-counts"]
 test-utils = []

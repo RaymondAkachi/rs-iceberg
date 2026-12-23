@@ -7,8 +7,8 @@ members = [
     "catalogs/iceberg-sql-catalog",
     "datafusion-iceberg-sql",
     "datafusion_iceberg",
-    "iceberg-rust",
-    "iceberg-rust-spec",
+    "rs-iceberg",
+    "rs-iceberg-spec",
 ]
 
 resolver = "2"

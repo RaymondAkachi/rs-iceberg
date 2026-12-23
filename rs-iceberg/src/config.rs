@@ -1,4 +1,4 @@
-//! Process-wide runtime configuration for the iceberg-rust crate.
+//! Process-wide runtime configuration for the rs-iceberg crate.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

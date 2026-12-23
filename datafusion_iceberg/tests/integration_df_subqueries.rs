@@ -1,5 +1,5 @@
 //! Ports upstream subquery / CTE / DISTINCT / set-op coverage to the
-//! DataFusion + iceberg-rust engine under test.
+//! DataFusion + rs-iceberg engine under test.
 
 #[path = "df_common/mod.rs"]
 mod df_common;

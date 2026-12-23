@@ -1,7 +1,7 @@
 //! Placeholder home for an eventual `expressions` module.
 //!
 //! Predicate / binding / projection / evaluation logic lives partly in
-//! `iceberg-rust/src/arrow/` and partly in callers today. iceberg-rust-spec
+//! `rs-iceberg/src/arrow/` and partly in callers today. rs-iceberg-spec
 //! has no dedicated `expressions` module: no `Expression` AST, no
 //! `BoundPredicate`, no `Accessor` / `Evaluator` / `InclusiveManifestEvaluator`
 //! / `InclusiveMetricsEvaluator` / `StrictMetricsEvaluator` /
