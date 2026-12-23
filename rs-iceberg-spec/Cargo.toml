@@ -36,4 +36,4 @@ uuid = { version = "1.23.1", features = ["serde", "v4", "v1"] }
 zstd = "0.14"
 
 [dev-dependencies]
-rstest = "0.23"
+rstest = "0.26"
