@@ -1,0 +1,39 @@
+[package]
+name = "rs-iceberg-spec"
+version = "0.10.0"
+edition = "2021"
+
+license = "Apache-2.0"
+
+description = "Unofficial implementation of the Iceberg table format specification"
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+# Write the deprecated `distinct_counts` to v1/v2 manifests. pyiceberg can't read these.
+distinct-counts = []
+
+[dependencies]
+apache-avro = { workspace = true }
+arrow-schema = { workspace = true }
+chrono = { workspace = true }
+crc32fast = { workspace = true }
+derive-getters = { workspace = true }
+derive_builder = { workspace = true }
+fastnum = { workspace = true }
+getrandom = { workspace = true }
+itertools = { workspace = true }
+murmur3 = { workspace = true }
+ordered-float = { version = "5.3.0", features = ["serde"] }
+roaring = { workspace = true }
+serde = { workspace = true }
+serde_bytes = "0.11.15"
+serde_derive = { workspace = true }
+serde_json = { workspace = true }
+serde_repr = "0.1.19"
+thiserror = { workspace = true }
+url = { workspace = true }
+uuid = { version = "1.23.1", features = ["serde", "v4", "v1"] }
+zstd = "0.14"
+
+[dev-dependencies]
+rstest = "0.23"

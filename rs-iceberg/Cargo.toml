@@ -1,0 +1,52 @@
+[package]
+name = "rs-iceberg"
+version = "0.10.0"
+edition = "2021"
+
+description = "Unofficial rust implementation of the Iceberg table format"
+
+license = "Apache-2.0"
+
+repository = "https://github.com/JanKaul/rs-iceberg"
+
+[dependencies]
+apache-avro = { workspace = true }
+arrow = { workspace = true }
+async-trait = { workspace = true }
+bytes = { workspace = true }
+derive-getters = { workspace = true }
+derive_builder = { workspace = true }
+flate2 = { version = "1.1", features = ["zlib-rs"], default-features = false }
+futures = { workspace = true }
+getrandom = { workspace = true }
+rs-iceberg-spec = { path = "../rs-iceberg-spec", version = "0.10.0" }
+itertools = { workspace = true }
+lru = { workspace = true }
+murmur3 = { workspace = true }
+object_store = { workspace = true }
+parquet = { workspace = true }
+pin-project-lite = { workspace = true }
+regex = { workspace = true }
+roaring = { workspace = true }
+serde = { workspace = true }
+serde_derive = { workspace = true }
+serde_json = { workspace = true }
+smallvec = { version = "1.14.0", features = ["const_generics"] }
+sqlparser = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { version = "1.50", features = ["sync"] }
+url = { workspace = true }
+uuid = { workspace = true }
+
+
+[dev-dependencies]
+rstest = "0.26.1"
+chrono = { workspace = true }
+iceberg-sql-catalog = { path = "../catalogs/iceberg-sql-catalog" }
+tokio = { version = "1.50", features = ["macros", "rt-multi-thread", "sync"] }
+
+[features]
+# See the feature of the same name in rs-iceberg-spec
+distinct-counts = ["rs-iceberg-spec/distinct-counts"]
+test-utils = []

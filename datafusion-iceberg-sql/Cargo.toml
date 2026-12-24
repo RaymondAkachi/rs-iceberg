@@ -1,0 +1,20 @@
+[package]
+name = "datafusion-iceberg-sql"
+version = "0.10.0"
+edition = "2021"
+
+description = "Apache Iceberg integration for Datafusion"
+
+license = "Apache-2.0"
+
+repository = "https://github.com/JanKaul/rs-iceberg"
+
+[dependencies]
+arrow-schema.workspace = true
+datafusion-common.workspace = true
+datafusion-execution.workspace = true
+datafusion-expr.workspace = true
+datafusion-functions.workspace = true
+datafusion-functions-aggregate.workspace = true
+datafusion-sql.workspace = true
+rs-iceberg = { path = "../rs-iceberg", version = "0.10.0" }

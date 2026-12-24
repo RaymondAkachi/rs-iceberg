@@ -1,0 +1,23 @@
+test: test-rs-iceberg-spec test-rs-iceberg test-datafusion_iceberg
+
+test-rs-iceberg-spec:
+	cargo test -p rs-iceberg-spec --lib
+
+test-rs-iceberg:
+	cargo test -p rs-iceberg --lib
+
+test-datafusion_iceberg:
+	cargo test -p datafusion_iceberg --tests -j 2
+
+test-rest-catalog:
+	cargo test -p iceberg-rest-catalog --lib
+
+test-file-catalog:
+	cargo test -p iceberg-file-catalog --lib
+
+test-sql-catalog:
+	cargo test -p iceberg-sql-catalog --lib
+clippy:
+	cargo clippy --all-targets --all-features -- -D warnings
+fmt:
+	cargo fmt --all -- --check

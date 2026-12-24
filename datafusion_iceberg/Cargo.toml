@@ -1,0 +1,55 @@
+[package]
+name = "datafusion_iceberg"
+version = "0.10.0"
+edition = "2021"
+
+description = "Datafusion integration for Iceberg table format"
+
+license = "Apache-2.0"
+
+repository = "https://github.com/JanKaul/rs-iceberg"
+
+[dependencies]
+async-trait = { workspace = true }
+chrono = { workspace = true }
+dashmap = "6.2.1"
+datafusion = { workspace = true }
+datafusion-expr = { workspace = true }
+derive_builder = { workspace = true }
+futures = { workspace = true }
+rs-iceberg = { path = "../rs-iceberg", version = "0.10.0" }
+itertools = { workspace = true }
+lru = { workspace = true }
+object_store = { workspace = true }
+pin-project-lite = "0.2.17"
+regex = { workspace = true }
+roaring = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { version = "1.50", features = ["rt-multi-thread"] }
+tracing = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+
+[features]
+# See the feature of the same name in rs-iceberg-spec
+distinct-counts = ["rs-iceberg/distinct-counts"]
+
+[dev-dependencies]
+# The version should match the Arrow version used by duckdb
+arrow-ipc = "58"
+bytes = { workspace = true }
+duckdb = { version = "1.10503", features = ["bundled"] }
+iceberg-rest-catalog = { path = "../catalogs/iceberg-rest-catalog" }
+rs-iceberg = { path = "../rs-iceberg", version = "0.10.0", features = ["test-utils"] }
+iceberg-sql-catalog = { path = "../catalogs/iceberg-sql-catalog" }
+parquet = { workspace = true }
+pyo3 = { version = "0.28", features = ["auto-initialize"] }
+reqwest = "0.12"
+rstest = "0.26"
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "any", "sqlite", "postgres", "mysql"], default-features = false }
+tempfile = "3.27.0"
+testcontainers = "0.26"
+testcontainers-modules = { version = "0.14", features = ["localstack", "postgres"] }
+tokio = "1"
+tokio-stream = { version = "0.1.17", features = ["io-util"] }

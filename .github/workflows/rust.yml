@@ -1,0 +1,55 @@
+name: Rust
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main", "df*" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Free disk space
+      uses: jlumbroso/free-disk-space@main
+      with:
+        tool-cache: false
+        android: true
+        dotnet: true
+        haskell: true
+        large-packages: true
+        docker-images: false
+        swap-storage: false
+    - uses: actions/checkout@v7
+    - uses: Swatinem/rust-cache@v2
+    - name: Build
+      run: cargo build
+    - name: Run rs-iceberg-spec tests
+      run: make test-rs-iceberg-spec
+    - name: Run rs-iceberg tests
+      run: make test-rs-iceberg
+    - name: Run datafusion-iceberg tests
+      run: make test-datafusion_iceberg
+    - name: Run iceberg-rest-catalog tests
+      run: make test-rest-catalog
+    - name: Run iceberg-file-catalog tests
+      run: make test-file-catalog
+    - name: Run iceberg-sql-catalog tests
+      run: make test-sql-catalog
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        toolchain: 1.95.0
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@v2
+    - name: Run Clippy
+      run: make clippy
+    - name: Run fmt
+      run: make fmt

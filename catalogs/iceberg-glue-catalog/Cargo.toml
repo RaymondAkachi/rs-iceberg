@@ -1,0 +1,39 @@
+[package]
+name = "iceberg-glue-catalog"
+version = "0.10.0"
+edition = "2021"
+
+description = "Glue catalog for the unofficial Iceberg table format implementation"
+
+license = "Apache-2.0"
+
+repository = "https://github.com/JanKaul/rs-iceberg"
+
+[dependencies]
+async-trait.workspace = true
+aws-config = { version = "1.8.17", default-features = false, features = [
+    "rt-tokio",
+    "default-https-client",
+    "behavior-version-latest",
+    "sso",
+] }
+aws-sdk-glue = { version = "1.146.0", default-features = false, features = [
+    "default-https-client",
+    "rt-tokio",
+    "behavior-version-latest",
+] }
+futures.workspace = true
+rs-iceberg = { path = "../../rs-iceberg", version = "0.10.0" }
+object_store.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+uuid = { version = "1.23.1", features = ["v4"] }
+
+[dev-dependencies]
+datafusion.workspace = true
+datafusion_iceberg = { path = "../../datafusion_iceberg", version = "0.10.0" }
+rs-iceberg = { path = "../../rs-iceberg", version = "0.10.0", features = ["test-utils"] }
+testcontainers = "0.26"
+testcontainers-modules = { version = "0.14", features = ["localstack"] }
+tokio = "1"
