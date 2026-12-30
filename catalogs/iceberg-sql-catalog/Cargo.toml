@@ -30,6 +30,6 @@ datafusion.workspace = true
 datafusion_iceberg = { path = "../../datafusion_iceberg", version = "0.10.0" }
 rs-iceberg = { path = "../../rs-iceberg", version = "0.10.0", features = ["test-utils"] }
 sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "any", "sqlite", "postgres", "mysql"], default-features = false }
-testcontainers = "0.26"
-testcontainers-modules = { version = "0.14", features = ["localstack", "postgres"] }
+testcontainers = "0.29"
+testcontainers-modules = { version = "0.16", features = ["localstack", "postgres"] }
 tokio = "1"
