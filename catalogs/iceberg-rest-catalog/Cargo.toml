@@ -29,13 +29,13 @@ datafusion.workspace = true
 datafusion_iceberg = { path = "../../datafusion_iceberg", version = "0.10.0" }
 rs-iceberg = { path = "../../rs-iceberg", version = "0.10.0", features = ["test-utils"] }
 rstest = "0.26"
-testcontainers = "0.26"
-testcontainers-modules = { version = "0.14", features = ["localstack"] }
+testcontainers = "0.29"
+testcontainers-modules = { version = "0.16", features = ["localstack"] }
 tokio = "1"
 tracing-subscriber = "0.3"
 
 [dependencies.reqwest]
-version = "^0.12"
+version = "^0.13"
 default-features = false
 features = ["json", "multipart", "rustls-tls-manual-roots"]
 

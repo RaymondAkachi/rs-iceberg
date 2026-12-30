@@ -45,11 +45,11 @@ rs-iceberg = { path = "../rs-iceberg", version = "0.10.0", features = ["test-uti
 iceberg-sql-catalog = { path = "../catalogs/iceberg-sql-catalog" }
 parquet = { workspace = true }
 pyo3 = { version = "0.28", features = ["auto-initialize"] }
-reqwest = "0.12"
+reqwest = "0.13"
 rstest = "0.26"
 sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "any", "sqlite", "postgres", "mysql"], default-features = false }
 tempfile = "3.27.0"
-testcontainers = "0.26"
-testcontainers-modules = { version = "0.14", features = ["localstack", "postgres"] }
+testcontainers = "0.29"
+testcontainers-modules = { version = "0.16", features = ["localstack", "postgres"] }
 tokio = "1"
 tokio-stream = { version = "0.1.17", features = ["io-util"] }
